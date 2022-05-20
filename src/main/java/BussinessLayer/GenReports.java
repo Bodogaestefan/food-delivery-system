@@ -33,9 +33,9 @@ public class GenReports {
 
     public void report4(int H1,int H2,DeliveryService deliveryService)
     {
-        List<MenuItem> items;
-        items = (List<MenuItem>) deliveryService.getMenuItemList().stream().filter(h1 -> {return h1.getCount()>= H2;}).collect(toList());
-        FileWriter.report4(items, H1);
+        List<Order> orders;
+        orders = (List<Order>) deliveryService.getOrders().stream().filter(h1 -> {return h1.getDay()>= H2;}).collect(toList());
+        FileWriter.report4(orders, H1);
     }
 
 }

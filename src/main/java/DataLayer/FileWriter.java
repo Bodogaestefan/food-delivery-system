@@ -50,11 +50,11 @@ public class FileWriter {
         }
     }
 
-    public static void report4(List<MenuItem> products, int D) {
+    public static void report4(List<Order> orders, int D) {
         try(BufferedWriter scrieFisier = new BufferedWriter(new java.io.FileWriter("report4.txt"))){
-            for(MenuItem item:products)
+            for(Order order:orders)
             {
-                scrieFisier.write("The product " + item.getTitle() + " was ordered " + item.getCount() + " times in day " + D +"\n");
+                scrieFisier.write("The order " + order.getId() + " was placed " + "on day " + D +"\n");
             }
             System.out.println("Report4 done");
         } catch (IOException e) {
