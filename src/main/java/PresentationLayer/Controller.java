@@ -168,6 +168,7 @@ public class Controller {
         @Override
         public void actionPerformed(ActionEvent e){
             administrator.setVisible(false);
+            reportView.setVisible(false);
             login.setVisible(true);
         }
     }
@@ -291,14 +292,14 @@ public class Controller {
             int hourS,hourE,day,noReport,minProducts,minOrder;
             hourS=Integer.parseInt(reportView.gettStartHour());
             hourE=Integer.parseInt(reportView.gettEndHour());
-           /* day=Integer.parseInt(reportView.getTday());
-            noReport=Integer.parseInt(reportView.gettNo());*/
+            day=Integer.parseInt(reportView.getTday());
+            noReport=Integer.parseInt(reportView.gettNo());
             minOrder = Integer.parseInt(reportView.gettOrders());
             minProducts=Integer.parseInt(reportView.gettProducts());
             genReports.report1(hourS,hourE,deliveryService);
             genReports.report2(minProducts,deliveryService);
             genReports.report3(minOrder,deliveryService);
-
+            genReports.report4(minOrder,day,deliveryService);
         }
     }
 }

@@ -44,6 +44,19 @@ public class FileWriter {
             {
                 scrieFisier.write(client.getUsername() + " has ordered " + client.getCount() + " times." + "\n");
             }
+            System.out.println("Report3 done");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void report4(List<MenuItem> products, int D) {
+        try(BufferedWriter scrieFisier = new BufferedWriter(new java.io.FileWriter("report4.txt"))){
+            for(MenuItem item:products)
+            {
+                scrieFisier.write("The product " + item.getTitle() + " was ordered " + item.getCount() + " times in day " + D +"\n");
+            }
+            System.out.println("Report4 done");
         } catch (IOException e) {
             e.printStackTrace();
         }
