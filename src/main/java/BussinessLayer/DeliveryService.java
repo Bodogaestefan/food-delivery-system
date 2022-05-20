@@ -16,6 +16,7 @@ public class DeliveryService extends Observable implements Serializable{
     private List<MenuItem> menuItemList;
     private List<Person> personList;
     private HashMap<Order, ArrayList<MenuItem>> orderHashMap;
+    private ArrayList<Order> orders;
     private ArrayList<MenuItem> shoppingCart;
     private int lastOrderIndex;
 
@@ -25,7 +26,12 @@ public class DeliveryService extends Observable implements Serializable{
         this.orderHashMap = orderHashMap;
         this.shoppingCart = shoppingCart;
         lastOrderIndex=0;
+        orders = new ArrayList<>();
 
+    }
+
+    public ArrayList<Order> getOrders(){
+        return orders;
     }
 
     public int getLastOrderIndex() {
@@ -60,6 +66,16 @@ public class DeliveryService extends Observable implements Serializable{
         setChanged();
         notifyObservers();
     }
+
+    public Person getPersonByUsername(String username){
+        for(Person person:personList){
+            if(person.getUsername().equals(username)){
+                return person;
+            }
+        }
+        return null;
+    }
+
 
     public void deleteMenuItem(List<MenuItem> menuItemList,int index){
         menuItemList.remove(index);
@@ -144,6 +160,7 @@ public class DeliveryService extends Observable implements Serializable{
 
         Order order = new Order(id,username,localDate,localTime);
         orderHashMap.put(order,shoppingCart);
+        orders.add(order);
 
         for(MenuItem menuItem:shoppingCart){
             totalPrice+=menuItem.calculatePrice();

@@ -7,9 +7,11 @@ import java.util.Objects;
 
 public abstract class MenuItem implements Serializable {
     private String title;
+    private int count;
 
     public MenuItem(String title) {
         this.title = title;
+        this.count=0;
     }
 
     public abstract double calculateRating();
@@ -38,6 +40,14 @@ public abstract class MenuItem implements Serializable {
     @Override
     public int hashCode() {
         return Objects.hash(title);
+    }
+    public int getCount()
+    {
+        return this.count;
+    }
+
+    public void incrementCount(){
+        this.count++;
     }
 
     public abstract void setRating(double rating);

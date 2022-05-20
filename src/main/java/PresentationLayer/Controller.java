@@ -26,7 +26,9 @@ public class Controller {
     private Employee employee;
     private Client client;
     private Login login;
+    private ReportView reportView;
     private Serializator serializator;
+    private GenReports genReports;
 
 
     public Controller(DeliveryService deliveryService,Administrator administrator,Login login,Serializator serializator,Employee employee,Client client) {
@@ -36,11 +38,13 @@ public class Controller {
         this.client = client;
         this.login = login;
         this.serializator = serializator;
-
+        this.reportView = new ReportView();
+        this.genReports = new GenReports();
 
         administrator.setVisible(false);
         employee.setVisible(false);
         client.setVisible(false);
+        reportView.setVisible(false);
         login.setVisible(true);
 
         administrator.deleteProductListener(new DeleteProduct());
@@ -48,6 +52,8 @@ public class Controller {
         administrator.newProductListener(new AddCompositeProduct());
         administrator.editProductListener(new ModifyProduct());
         administrator.backListener(new BackListener());
+
+        reportView.newGenerateListener(new Generate());
 
         client.addOrderListener(new AddOrderListener());
         client.orderListener(new OrderListener());
@@ -122,6 +128,7 @@ public class Controller {
                     if(person.getPassword().equals(password)){
                         if(person.getRole()==1){
                             administrator.setVisible(true);
+                            reportView.setVisible(true);
                             login.setVisible(false);
                         }
                         else if(person.getRole()==2){
@@ -171,9 +178,11 @@ public class Controller {
             int index = client.getMenuIndex();
             MenuItem menuItem = deliveryService.getMenuItemList().get(index);
             deliveryService.addOrder(menuItem);
+            menuItem.incrementCount();
             List<MenuItem> menuItemList = new ArrayList<>();
             for(MenuItem menuItem1:deliveryService.getShoppingCart()){
                 menuItemList.add(menuItem1);
+
             }
             client.getContentPane().remove(client.getScrollPane2());
             client.printOrders(menuItemList);
@@ -189,12 +198,12 @@ public class Controller {
         }
     }
 
-
-
     private class OrderListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e){
            String rep =  deliveryService.createOrder(login.getfUsername().getText());
+           Person person = deliveryService.getPersonByUsername(login.getfUsername().getText());
+           person.incrementCount();
            deliveryService.getShoppingCart().clear();
             client.getContentPane().remove(client.getScrollPane2());
             client.printOrders(deliveryService.getShoppingCart());
@@ -274,5 +283,22 @@ public class Controller {
         }
 
 
+    }
+
+    private class Generate implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            int hourS,hourE,day,noReport,minProducts,minOrder;
+            hourS=Integer.parseInt(reportView.gettStartHour());
+            hourE=Integer.parseInt(reportView.gettEndHour());
+           /* day=Integer.parseInt(reportView.getTday());
+            noReport=Integer.parseInt(reportView.gettNo());*/
+            minOrder = Integer.parseInt(reportView.gettOrders());
+            minProducts=Integer.parseInt(reportView.gettProducts());
+            genReports.report1(hourS,hourE,deliveryService);
+            genReports.report2(minProducts,deliveryService);
+            genReports.report3(minOrder,deliveryService);
+
+        }
     }
 }

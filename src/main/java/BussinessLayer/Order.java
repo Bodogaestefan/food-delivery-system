@@ -41,6 +41,8 @@ public class Order extends Observable implements Serializable {
         return localDate;
     }
 
+    public int getHour(){return localTime.getHour();}
+
     public void setLocalDate(LocalDate localDate) {
         this.localDate = localDate;
     }
