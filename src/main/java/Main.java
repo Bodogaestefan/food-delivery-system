@@ -22,7 +22,7 @@ public class Main {
         Client client = new Client();
         Login login = new Login();
 try{
-    deliveryService=serializator.deserialize();
+    //deliveryService=serializator.deserialize();
 }
    catch(Exception e){
    }

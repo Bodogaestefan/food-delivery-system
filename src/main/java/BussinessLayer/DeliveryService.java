@@ -3,6 +3,9 @@ package BussinessLayer;
 import PresentationLayer.Administrator;
 
 import java.awt.*;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -23,6 +26,10 @@ public class DeliveryService extends Observable implements Serializable{
         this.shoppingCart = shoppingCart;
         lastOrderIndex=0;
 
+    }
+
+    public int getLastOrderIndex() {
+        return lastOrderIndex;
     }
 
     public List<MenuItem> getMenuItemList() {
@@ -103,20 +110,46 @@ public class DeliveryService extends Observable implements Serializable{
         return shoppingCart;
     }
 
+    private void generateBill(String username, int totalPrice, LocalDate localDate, LocalTime localTime){
+        try {
+            File myObj = new File("Order"+getLastOrderIndex()+".txt");
+            if (myObj.createNewFile()) {
+                System.out.println("File created: " + myObj.getName());
+            } else {
+                System.out.println("File already exists.");
+            }
+        } catch (IOException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+
+        try {
+            FileWriter myWriter = new FileWriter("Order"+getLastOrderIndex()+".txt");
+            myWriter.write("ID: "+getLastOrderIndex()+"\nusername: "+username+"\ndate: "+localDate+ "\ntime: "+ localTime+"\nTotal price: "+totalPrice+"Ron");
+            myWriter.close();
+            System.out.println("Successfully wrote to the file.");
+        } catch (IOException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+
+    }
+
     public String createOrder(String username){
 
         String rep=new String("");
         LocalTime localTime=LocalTime.now();
         LocalDate localDate=LocalDate.now();
         int id = lastOrderIndex,totalPrice=0;
-        lastOrderIndex++;
+
         Order order = new Order(id,username,localDate,localTime);
         orderHashMap.put(order,shoppingCart);
 
         for(MenuItem menuItem:shoppingCart){
             totalPrice+=menuItem.calculatePrice();
         }
-
+        generateBill(username,totalPrice,localDate,localTime);
+        lastOrderIndex++;
         rep = rep + "ID: "+id+"\nusername: "+username+"\ndate: "+localDate+ "\ntime: "+ localTime+"\nTotal price: "+totalPrice+"Ron\n\n\n";
         return rep;
     }

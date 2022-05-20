@@ -9,6 +9,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.Serializable;
 import java.lang.management.MemoryUsage;
 import java.util.ArrayList;
@@ -186,9 +189,7 @@ public class Controller {
         }
     }
 
-    private void generateBill(){
 
-    }
 
     private class OrderListener implements ActionListener {
         @Override
@@ -268,8 +269,8 @@ public class Controller {
                 menuItemList=aux;
             }
 
-            client.getContentPane().remove(client.getScrollPane2());
-            client.printOrders(menuItemList);
+            client.getContentPane().remove(client.getScrollPane1());
+            client.printTable(menuItemList);
         }
 
 
