@@ -26,8 +26,6 @@ try{
 }
    catch(Exception e){
    }
-
         Controller controller = new Controller(deliveryService,administrator,login,serializator,employee,client);
-
     }
 }
